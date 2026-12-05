@@ -171,4 +171,27 @@ footer {
 .kart p {
   margin: 0;
   font-size: 0.95rem;
+} 
+/* Adım 6: Süzgeç ve Arama Denetimleri */
+.denetimler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.denetimler label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.denetimler select,
+.denetimler input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
 }

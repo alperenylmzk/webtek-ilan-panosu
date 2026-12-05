@@ -44,47 +44,37 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+function filtrele() {
+  const seciliAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const suzulen = ilanlar.filter((ilan) => {
+    const alanUyuyor = seciliAlan === "" || ilan.alan === seciliAlan;
+    const aramaUyuyor =
+      aranan === "" ||
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan);
+    return alanUyuyor && aramaUyuyor;
+  });
+
+  ciz(suzulen);
+}
+
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
 
-    async function baslat() {
-  durum("yukleniyor", "İlanlar yükleniyor…");
-  try {
-    const yanit = await fetch(ADRES);
-
     if (!yanit.ok) {
       throw new Error(`HTTP ${yanit.status}`);
     }
 
     ilanlar = await yanit.json();
 
-    ciz(ilanlar);
-  } catch (hata) {
-    durum("hata", "İlanlar yüklenemedi: " + hata.message);
-  }
-}
-    // Hata mesajında yanıtın durum kodu yazsın.
-
-    ilanlar = ; async function baslat() {
-  durum("yukleniyor", "İlanlar yükleniyor…");
-  try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`HTTP ${yanit.status}`);
-    }
-
-    ilanlar = await yanit.json();
-
-    ciz(ilanlar);
-  } catch (hata) {
-    durum("hata", "İlanlar yüklenemedi: " + hata.message);
-  }
-}
-
-    ciz(ilanlar);
+    filtrele();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
