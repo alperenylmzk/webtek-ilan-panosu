@@ -6,7 +6,7 @@
   <title>Staj ve İş İlanı Panosu</title>
   <link rel="stylesheet" href="stil.css">
   <script src="form.js" defer></script>
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header>
@@ -59,7 +59,9 @@
         <div>
           <label for="telefon">Cep telefonu</label>
           <input type="tel" id="telefon" name="telefon" required
+            maxlength="11"
             pattern="05[0-9]{9}"
+            placeholder="05xxxxxxxxx (boşluksuz)"
             title="05 ile başlayan 11 rakam giriniz (ör. 05321234567)">
         </div>
 
