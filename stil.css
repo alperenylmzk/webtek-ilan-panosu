@@ -194,4 +194,45 @@ footer {
   border-radius: 6px;
   font-size: 0.95rem;
   font-family: inherit;
+}/* Adım 7: Başvuracaklarım Sayacı ve Kart Düğmesi */
+.bolum-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--ana-acik);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-baslik h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin: 0;
+}
+
+#liste-sayisi {
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.basvur {
+  margin-top: auto;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+}
+
+.basvur.secili {
+  background-color: var(--yuzey);
+  color: var(--ana);
+  border: 2px solid var(--ana);
+}
+
+.basvur.secili:hover {
+  background-color: var(--ana-acik);
 }
