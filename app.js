@@ -24,6 +24,25 @@ function durum(tur, mesaj) {
   $("#durum").textContent = mesaj;
 }
 
+function butonGuncelle(dugme, id) {
+  const gecici = geciciDurum.get(id);
+  const listedeMi = basvuracaklarim.includes(id);
+
+  dugme.classList.remove("secili");
+
+  if (gecici === "eklendi") {
+    dugme.textContent = "Gönderildi";
+  } else if (gecici === "cikarildi") {
+    dugme.textContent = "Çıkarıldı";
+    dugme.classList.add("secili");
+  } else if (listedeMi) {
+    dugme.textContent = "Listemden çıkar";
+    dugme.classList.add("secili");
+  } else {
+    dugme.textContent = "Listeme ekle";
+  }
+}
+
 // Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
@@ -49,21 +68,7 @@ function kart(ilan) {
   const dugme = document.createElement("button");
   dugme.type = "button";
   dugme.className = "basvur";
-
-  const gecici = geciciDurum.get(ilan.id);
-  const listedeMi = basvuracaklarim.includes(ilan.id);
-
-  if (gecici === "eklendi") {
-    dugme.textContent = "Gönderildi";
-  } else if (gecici === "cikarildi") {
-    dugme.textContent = "Çıkarıldı";
-    dugme.classList.add("secili");
-  } else if (listedeMi) {
-    dugme.textContent = "Listemden çıkar";
-    dugme.classList.add("secili");
-  } else {
-    dugme.textContent = "Listeme ekle";
-  }
+  butonGuncelle(dugme, ilan.id);
 
   detay.append(firma, bilgi, aciklama, dugme);
   li.append(baslik, detay);
@@ -113,12 +118,13 @@ $("#ilanlar").addEventListener("click", (olay) => {
 
   localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
   sayaciGuncelle();
-  filtrele();
+  butonGuncelle(dugme, id);
 
   const zamanlayici = setTimeout(() => {
     geciciDurum.delete(id);
     zamanlayicilar.delete(id);
-    filtrele();
+    const guncelDugme = document.querySelector(`.kart[data-id="${id}"] .basvur`);
+    if (guncelDugme) butonGuncelle(guncelDugme, id);
   }, 3000);
 
   zamanlayicilar.set(id, zamanlayici);
