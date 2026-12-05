@@ -132,7 +132,7 @@ button:hover {
 
 #basvuru-ileti {
   font-weight: 600;
-  color: var(--ana);
+  color: #16a34a;
 }
 
 footer {
@@ -141,7 +141,9 @@ footer {
   color: var(--ikincil-metin);
   border-top: 1px solid var(--kenar);
   margin-top: 3rem;
-}/* Adım 4: Duyarlı İlan Izgarası */
+}
+
+/* Duyarlı İlan Izgarası */
 #ilanlar {
   list-style: none;
   padding: 0;
@@ -171,8 +173,16 @@ footer {
 .kart p {
   margin: 0;
   font-size: 0.95rem;
-} 
-/* Adım 6: Süzgeç ve Arama Denetimleri */
+}
+
+/* Durum Yazısı Renkleri */
+#durum[data-durum="bos"],
+#durum[data-durum="hata"] {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Süzgeç ve Arama Denetimleri */
 .denetimler {
   display: flex;
   flex-wrap: wrap;
@@ -194,7 +204,9 @@ footer {
   border-radius: 6px;
   font-size: 0.95rem;
   font-family: inherit;
-}/* Adım 7: Başvuracaklarım Sayacı ve Kart Düğmesi */
+}
+
+/* Başvuracaklarım Sayacı ve Kart Düğmesi */
 .bolum-baslik {
   display: flex;
   justify-content: space-between;
@@ -225,14 +237,20 @@ footer {
   margin-top: auto;
   padding: 0.55rem 1rem;
   font-size: 0.9rem;
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.basvur:hover {
+  background-color: #15803d;
 }
 
 .basvur.secili {
-  background-color: var(--yuzey);
-  color: var(--ana);
-  border: 2px solid var(--ana);
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
 }
 
 .basvur.secili:hover {
-  background-color: var(--ana-acik);
+  background-color: #b91c1c;
 }
