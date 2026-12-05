@@ -2,7 +2,7 @@
   {
     "id": 1,
     "pozisyon": "Ön Yüz Geliştirici Stajyer",
-    "firma": "Martı Yazılım",
+    "firma": "Sakarya Bilişim",
     "alan": "on-yuz",
     "tur": "staj",
     "sehir": "Sakarya",
@@ -12,7 +12,7 @@
   {
     "id": 2,
     "pozisyon": "Arka Uç Geliştirici",
-    "firma": "Kervan Bulut",
+    "firma": "Adapazarı Ar-Ge",
     "alan": "arka-uc",
     "tur": "is",
     "sehir": "İstanbul",
@@ -22,7 +22,7 @@
   {
     "id": 3,
     "pozisyon": "Veri Analisti Stajyer",
-    "firma": "Ayva Analitik",
+    "firma": "Data Center Gelişim",
     "alan": "veri",
     "tur": "staj",
     "sehir": "Ankara",
@@ -32,7 +32,7 @@
   {
     "id": 4,
     "pozisyon": "Sistem Yöneticisi Yardımcısı",
-    "firma": "Çınar Sistem",
+    "firma": "Çınaraltı Gelişim",
     "alan": "sistem",
     "tur": "is",
     "sehir": "Kocaeli",
@@ -42,7 +42,7 @@
   {
     "id": 5,
     "pozisyon": "Web Arayüz Geliştirici",
-    "firma": "Lale Web Stüdyosu",
+    "firma": "HTML Software",
     "alan": "on-yuz",
     "tur": "is",
     "sehir": "İzmir",
@@ -52,7 +52,7 @@
   {
     "id": 6,
     "pozisyon": "Servis Geliştirici Stajyer",
-    "firma": "Pusula Teknoloji",
+    "firma": "Yazılalım Bilişim",
     "alan": "arka-uc",
     "tur": "staj",
     "sehir": "Sakarya",
@@ -62,7 +62,7 @@
   {
     "id": 7,
     "pozisyon": "Veri Mühendisi",
-    "firma": "Defne Veri Laboratuvarı",
+    "firma": "Alperen Veri-Yazılım",
     "alan": "veri",
     "tur": "is",
     "sehir": "İstanbul",
@@ -72,7 +72,7 @@
   {
     "id": 8,
     "pozisyon": "Ağ ve Sistem Stajyeri",
-    "firma": "Fener Ağ Hizmetleri",
+    "firma": "Galata Ağ Hizmetleri",
     "alan": "sistem",
     "tur": "staj",
     "sehir": "Bursa",
@@ -82,7 +82,7 @@
   {
     "id": 9,
     "pozisyon": "Bulut Altyapı Stajyeri",
-    "firma": "BulutKaya Teknoloji",
+    "firma": "Yılmazlar Teknoloji",
     "alan": "sistem",
     "tur": "staj",
     "sehir": "Sakarya",
@@ -92,12 +92,32 @@
   {
     "id": 10,
     "pozisyon": "Arayüz Geliştirici Stajyer",
-    "firma": "Poyraz Dijital",
+    "firma": "Kumru Dijital",
     "alan": "on-yuz",
     "tur": "staj",
     "sehir": "Ankara",
     "sonBasvuru": "2027-01-28",
     "aciklama": "Erişilebilir ve duyarlı web bileşenleri geliştirecek stajyer."
+  },
+  {
+    "id": 11,
+    "pozisyon": "API Geliştirici Stajyer",
+    "firma": "Yelken Yazılım",
+    "alan": "arka-uc",
+    "tur": "staj",
+    "sehir": "İstanbul",
+    "sonBasvuru": "2027-02-05",
+    "aciklama": "RESTful servislerin geliştirilmesi ve birim testlerinin yazılmasına destek olacak stajyer."
+  },
+  {
+    "id": 12,
+    "pozisyon": "İş Zekâsı Uzman Yardımcısı",
+    "firma": "Kuzey Analitik",
+    "alan": "veri",
+    "tur": "is",
+    "sehir": "Ankara",
+    "sonBasvuru": "2027-01-30",
+    "aciklama": "SQL sorguları ve yönetim panoları hazırlayacak yeni mezun takım arkadaşı."
   }
 
 ]
