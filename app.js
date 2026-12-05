@@ -9,9 +9,13 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 let basvuracaklarim = JSON.parse(localStorage.getItem(ANAHTAR) || "[]");
+const geciciDurum = new Map();
+const zamanlayicilar = new Map();
 
 function sayaciGuncelle() {
-  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+  const sayac = $("#liste-sayisi");
+  sayac.textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+  sayac.classList.toggle("dolu", basvuracaklarim.length > 0);
 }
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
@@ -29,6 +33,9 @@ function kart(ilan) {
   const baslik = document.createElement("h3");
   baslik.textContent = ilan.pozisyon;
 
+  const detay = document.createElement("div");
+  detay.className = "kart-detay";
+
   const firma = document.createElement("p");
   firma.textContent = `${ilan.firma} · ${ilan.sehir}`;
 
@@ -39,14 +46,27 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  const listedeMi = basvuracaklarim.includes(ilan.id);
   const dugme = document.createElement("button");
   dugme.type = "button";
   dugme.className = "basvur";
-  dugme.textContent = listedeMi ? "Listemden çıkar" : "Listeme ekle";
-  if (listedeMi) dugme.classList.add("secili");
 
-  li.append(baslik, firma, bilgi, aciklama, dugme);
+  const gecici = geciciDurum.get(ilan.id);
+  const listedeMi = basvuracaklarim.includes(ilan.id);
+
+  if (gecici === "eklendi") {
+    dugme.textContent = "Gönderildi";
+  } else if (gecici === "cikarildi") {
+    dugme.textContent = "Çıkarıldı";
+    dugme.classList.add("secili");
+  } else if (listedeMi) {
+    dugme.textContent = "Listemden çıkar";
+    dugme.classList.add("secili");
+  } else {
+    dugme.textContent = "Listeme ekle";
+  }
+
+  detay.append(firma, bilgi, aciklama, dugme);
+  li.append(baslik, detay);
   return li;
 }
 
@@ -79,15 +99,29 @@ $("#ilanlar").addEventListener("click", (olay) => {
 
   const id = Number(dugme.closest(".kart").dataset.id);
 
+  if (zamanlayicilar.has(id)) {
+    clearTimeout(zamanlayicilar.get(id));
+  }
+
   if (basvuracaklarim.includes(id)) {
     basvuracaklarim = basvuracaklarim.filter((x) => x !== id);
+    geciciDurum.set(id, "cikarildi");
   } else {
     basvuracaklarim.push(id);
+    geciciDurum.set(id, "eklendi");
   }
 
   localStorage.setItem(ANAHTAR, JSON.stringify(basvuracaklarim));
   sayaciGuncelle();
   filtrele();
+
+  const zamanlayici = setTimeout(() => {
+    geciciDurum.delete(id);
+    zamanlayicilar.delete(id);
+    filtrele();
+  }, 3000);
+
+  zamanlayicilar.set(id, zamanlayici);
 });
 
 $("#alan").addEventListener("change", filtrele);

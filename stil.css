@@ -130,6 +130,16 @@ button:hover {
   background-color: var(--ana-koyu);
 }
 
+#basvuru button[type="submit"] {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+#basvuru button[type="submit"]:hover,
+#basvuru button[type="submit"].alindi {
+  background-color: #16a34a;
+}
+
 #basvuru-ileti {
   font-weight: 600;
   color: #16a34a;
@@ -151,6 +161,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.25rem;
+  align-items: start;
 }
 
 .kart {
@@ -161,7 +172,12 @@ footer {
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.kart:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 .kart h3 {
@@ -170,9 +186,34 @@ footer {
   font-size: 1.15rem;
 }
 
+.kart-detay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
 .kart p {
   margin: 0;
   font-size: 0.95rem;
+}
+
+/* Masaüstünde (fare bulunan cihazlarda) detaylar üzerine gelince açılır */
+@media (hover: hover) {
+  .kart .kart-detay {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  }
+
+  .kart:hover .kart-detay,
+  .kart:focus-within .kart-detay {
+    max-height: 400px;
+    opacity: 1;
+    margin-top: 0.75rem;
+  }
 }
 
 /* Durum Yazısı Renkleri */
@@ -225,16 +266,21 @@ footer {
 }
 
 #liste-sayisi {
-  background-color: var(--ana-acik);
-  color: var(--ana);
+  background-color: #e5e7eb;
+  color: #374151;
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.9rem;
 }
 
+#liste-sayisi.dolu {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
 .basvur {
-  margin-top: auto;
+  margin-top: 0.5rem;
   padding: 0.55rem 1rem;
   font-size: 0.9rem;
   background-color: #16a34a;
