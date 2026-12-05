@@ -1,4 +1,5 @@
-// app.js: ilanlar.json dosyasını okur, süzer ve başvuracaklarım listesini yönetir.
+// app.js: ilanlar.json verisini veri.js modülünden alır, süzer ve listeyi yönetir.
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const ANAHTAR = "basvuracaklarim";
@@ -72,12 +73,10 @@ function filtrele() {
   ciz(suzulen);
 }
 
-// Olay delegasyonu: her karta ayrı ayrı değil, tek seferde #ilanlar listesine dinleyici ekliyoruz.
 $("#ilanlar").addEventListener("click", (olay) => {
   const dugme = olay.target.closest(".basvur");
   if (!dugme) return;
 
-  // dataset her zaman metin ("2") döner; JSON'daki sayı (2) ile eşleşmesi için Number() şarttır!
   const id = Number(dugme.closest(".kart").dataset.id);
 
   if (basvuracaklarim.includes(id)) {
@@ -98,14 +97,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`HTTP ${yanit.status}`);
-    }
-
-    ilanlar = await yanit.json();
-
+    ilanlar = await ilanlariGetir(ADRES);
     filtrele();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
