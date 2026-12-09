@@ -11,7 +11,7 @@ telefonAlani.addEventListener("input", () => {
   telefonAlani.value = telefonAlani.value.replace(/\D/g, "");
 });
 
-// Orta başlık kutusuna tıklanınca hemen kapat
+// Bildirim kutusuna tıklanınca hemen kapat
 basvuruIleti.addEventListener("click", () => {
   basvuruIleti.classList.remove("goster");
 });
@@ -21,11 +21,15 @@ basvuruFormu.addEventListener("submit", (olay) => {
   basvuruIleti.textContent = "Başvurunuz alındı.";
   basvuruFormu.reset();
 
+  // Animasyonun her gönderimde baştan başlaması için sınıfı sıfırlayıp tekrar ekler
   clearTimeout(iletiZamanlayici);
+  basvuruIleti.classList.remove("goster");
+  void basvuruIleti.offsetWidth;
   basvuruIleti.classList.add("goster");
+
   iletiZamanlayici = setTimeout(() => {
     basvuruIleti.classList.remove("goster");
-  }, 4000);
+  }, 3000);
 
   clearTimeout(butonZamanlayici);
   gonderButonu.textContent = "Alındı";

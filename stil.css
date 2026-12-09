@@ -10,6 +10,21 @@
   --kenar: #e5e7eb;
 }
 
+@property --aci {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@keyframes daireAzal {
+  from {
+    --aci: 360deg;
+  }
+  to {
+    --aci: 0deg;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -140,28 +155,42 @@ button:hover {
   background-color: #16a34a;
 }
 
-/* Ekranın ortasında beliren büyük başvuru alındı başlığı */
+/* Ekranın ortasında dairesel zaman sayaçlı bildirim kartı */
 #basvuru-ileti {
   display: none;
 }
 
 #basvuru-ileti.goster {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1000;
   margin: 0;
-  padding: 1.75rem 2.75rem;
-  background-color: #16a34a;
-  color: #ffffff;
-  font-size: 1.75rem;
+  padding: 1.75rem 2.5rem;
+  background-color: #ffffff;
+  color: #15803d;
+  border: 2px solid #16a34a;
+  font-size: 1.65rem;
   font-weight: 700;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   cursor: pointer;
+}
+
+#basvuru-ileti.goster::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(#16a34a var(--aci), #e5e7eb 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: daireAzal 3s linear forwards;
 }
 
 footer {
